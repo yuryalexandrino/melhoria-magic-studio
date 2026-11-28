@@ -22,6 +22,13 @@
       "when": 1795616685155,
       "tag": "0002_sales_orders_dashboard",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795881400809,
+      "tag": "0003_scope_public_product_images",
+      "breakpoints": true
     }
   ]
 }
