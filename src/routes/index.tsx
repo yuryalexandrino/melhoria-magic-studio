@@ -9,6 +9,8 @@ import { ShoeMark } from "@/components/store/icons";
 import { catalogQuery, useCatalog } from "@/lib/queries";
 import { CATEGORIES, CATEGORY_KEYS, isOnSale } from "@/lib/store";
 
+const INSTAGRAM_PHOTOS = Array.from({ length: 8 }, (_, i) => `/instagram/ig${i + 1}.jpg`);
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -186,17 +188,17 @@ function Home() {
       {/* Instagram */}
       <Section tone="blush">
         <SectionTitle eyebrow="Siga a gente" title={`@${settings.instagram}`} />
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {withImg.slice(0, 6).map((p) => (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {INSTAGRAM_PHOTOS.map((src, i) => (
             <a
-              key={p.id}
+              key={src}
               href={`https://instagram.com/${settings.instagram}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative aspect-square overflow-hidden rounded-2xl"
-              aria-label="Abrir Instagram da loja"
+              aria-label={`Abrir Instagram da loja, foto ${i + 1}`}
             >
-              <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
               <span className="absolute inset-0 grid place-items-center bg-ink/0 text-ink-foreground opacity-0 transition group-hover:bg-ink/40 group-hover:opacity-100">
                 <Instagram className="size-6" />
               </span>
