@@ -12,3 +12,5 @@
 - [x] Menu no celular
 - [x] Painel da dona: login, produtos (fotos, numeração/estoque), informações da loja
 - [x] Testes de regras (preço, estoque, mensagem do pedido)
+- [x] Fotos do Instagram divididas na seção do Instagram
+- [x] Fotos nos banners Feminino/Masculino/Infantil

@@ -9,6 +9,8 @@ import { ShoeMark } from "@/components/store/icons";
 import { catalogQuery, useCatalog } from "@/lib/queries";
 import { CATEGORIES, CATEGORY_KEYS, isOnSale } from "@/lib/store";
 
+const CATEGORY_COVERS: Record<string, string> = { fem: "/instagram/ig1.jpg", mas: "/instagram/ig4.jpg", inf: "/instagram/ig7.jpg" };
+
 const INSTAGRAM_PHOTOS = Array.from({ length: 8 }, (_, i) => `/instagram/ig${i + 1}.jpg`);
 
 export const Route = createFileRoute("/")({
@@ -104,7 +106,7 @@ function Home() {
         <div className="grid gap-4 sm:grid-cols-3">
           {CATEGORY_KEYS.map((k) => {
             const list = products.filter((p) => p.category === k);
-            const cover = list.find((p) => p.images[0]);
+            const coverSrc = CATEGORY_COVERS[k] ?? list.find((p) => p.images[0])?.images[0];
             return (
               <Link
                 key={k}
@@ -112,9 +114,9 @@ function Home() {
                 params={{ cat: k }}
                 className="group relative flex aspect-[4/5] items-end overflow-hidden rounded-3xl bg-blush sm:aspect-[3/4]"
               >
-                {cover ? (
+                {coverSrc ? (
                   <img
-                    src={cover.images[0]}
+                    src={coverSrc}
                     alt=""
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
