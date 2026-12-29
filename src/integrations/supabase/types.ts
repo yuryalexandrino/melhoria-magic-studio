@@ -26,12 +26,13 @@ export type Database = {
           name: string
           price: number | null
           promo_price: number | null
-          sizes: Json
+          sizes: NonNullable<Json>
           sort_order: number
           subcategory: string
           tags: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -43,7 +44,7 @@ export type Database = {
           name: string
           price?: number | null
           promo_price?: number | null
-          sizes?: Json
+          sizes?: NonNullable<Json>
           sort_order?: number
           subcategory?: string
           tags?: string[]
@@ -60,7 +61,7 @@ export type Database = {
           name?: string
           price?: number | null
           promo_price?: number | null
-          sizes?: Json
+          sizes?: NonNullable<Json>
           sort_order?: number
           subcategory?: string
           tags?: string[]
@@ -76,6 +77,7 @@ export type Database = {
           order_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -117,6 +119,7 @@ export type Database = {
           size: string
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -171,7 +174,7 @@ export type Database = {
           cancelled_at: string | null
           confirmed_at: string | null
           created_at: string
-          delivery: Json
+          delivery: NonNullable<Json>
           id: string
           idempotency_key: string
           notes: string
@@ -185,11 +188,12 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cancelled_at?: string | null
           confirmed_at?: string | null
           created_at?: string
-          delivery: Json
+          delivery: NonNullable<Json>
           id?: string
           idempotency_key: string
           notes?: string
@@ -207,7 +211,7 @@ export type Database = {
           cancelled_at?: string | null
           confirmed_at?: string | null
           created_at?: string
-          delivery?: Json
+          delivery?: NonNullable<Json>
           id?: string
           idempotency_key?: string
           notes?: string
@@ -238,6 +242,7 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           about?: string
           announcement?: string
@@ -275,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -320,7 +326,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      store_has_owner: { Args: never; Returns: boolean }
+      store_has_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"
